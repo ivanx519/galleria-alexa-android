@@ -1,9 +1,14 @@
 # Galleria Alexa
 
-App Android companion per la skill Alexa "Limone" (repo separato
-`alexa-skill` nello stesso progetto — cornice digitale foto/video su Echo
-Show). Gestisce la libreria dal telefono invece che solo da voce/tocco
-sullo schermo dell'Echo Show.
+App Android companion per la skill Alexa "Galleria Alexa" — vedi il repo
+[galleria-alexa-echo-show](https://github.com/ivanx519/galleria-alexa-echo-show)
+per la skill vera e propria (cornice digitale foto/video su Echo Show).
+Gestisce la libreria dal telefono invece che solo da voce/tocco sullo
+schermo dell'Echo Show.
+
+> Nella skill trovi anche una nota sul perché si invoca dicendo "apri
+> Limone" invece di "apri Galleria" — nome scelto apposta per evitare che
+> Alexa confonda l'invocazione con altre skill.
 
 Richiede lo stesso backend (`server.py`) descritto nel repo dello skill —
 vedi quel README per come installarlo.
@@ -23,7 +28,7 @@ vedi quel README per come installarlo.
 
 ## Setup
 
-1. Clona anche il repo `alexa-skill` e segui il suo README per avere un server funzionante
+1. Clona anche [galleria-alexa-echo-show](https://github.com/ivanx519/galleria-alexa-echo-show) e segui il suo README per avere un server funzionante
 2. In `app/src/main/java/.../data/network/BotApi.kt`, imposta `BOT_URL` (l'URL HTTPS del tuo server) e `BOT_TOKEN` (deve coincidere con `API_TOKEN` del server)
 3. Apri in Android Studio e builda (`./gradlew assembleDebug` per un APK di test rapido)
 
