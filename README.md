@@ -1,49 +1,50 @@
 # Galleria Alexa
 
-App Android companion per la skill Alexa "Galleria Alexa" — vedi il repo
+Android companion app for the Alexa skill "Galleria Alexa" — see the
 [galleria-alexa-echo-show](https://github.com/ivanx519/galleria-alexa-echo-show)
-per la skill vera e propria (cornice digitale foto/video su Echo Show).
-Gestisce la libreria dal telefono invece che solo da voce/tocco sullo
-schermo dell'Echo Show.
+repo for the actual skill (digital photo/video frame on Echo Show). Manages
+the library from your phone instead of only by voice/touch on the Echo Show
+screen.
 
-> Nella skill trovi anche una nota sul perché si invoca dicendo "apri
-> Limone" invece di "apri Galleria" — nome scelto apposta per evitare che
-> Alexa confonda l'invocazione con altre skill.
+> The skill's repo has a note on why you invoke it by saying "open Limone"
+> instead of "open Gallery" — a name chosen on purpose to avoid Alexa
+> confusing the invocation with other skills.
 
-Richiede lo stesso backend (`server.py`) descritto nel repo dello skill —
-vedi quel README per come installarlo.
+Requires the same backend (`server.py`) described in the skill's repo — see
+that README for how to install it.
 
-## Schermate
+## Screens
 
-| Schermata | Cosa fa |
+| Screen | What it does |
 |---|---|
-| **Home** | Conteggio foto/video in libreria, accesso rapido alle altre sezioni |
-| **Galleria foto/video** | Sfoglio a griglia per data, zoom pinch per cambiare colonne, scrubber laterale per saltare a un mese, ricerca, preferiti, selezione multipla con eliminazione |
-| **Preferiti** | Stessa galleria filtrata sui preferiti, con "seleziona tutto" e rimozione in blocco |
-| **Duplicati** | Foto identiche rilevate via hash percettivo |
-| **Accadde oggi** | Foto/video dello stesso giorno negli anni passati |
-| **Carica** | Selezione multipla da Photo Picker di sistema, upload in sequenza con progresso |
-| **Impostazioni** | Durata di ogni foto nello slideshow |
-| **Guida** | Istruzioni comandi vocali per la skill |
+| **Home** | Photo/video count in the library, quick access to the other sections |
+| **Photo/video gallery** | Grid browsing by date, pinch zoom to change columns, side scrubber to jump to a month, search, favorites, multi-select with deletion |
+| **Favorites** | Same gallery filtered to favorites, with "select all" and bulk removal |
+| **Duplicates** | Identical photos detected via perceptual hash |
+| **On this day** | Photos/videos from the same day in past years |
+| **Upload** | Multi-select from the system Photo Picker, sequential upload with progress |
+| **Settings** | Duration of each photo in the slideshow |
+| **Guide** | Voice command instructions for the skill |
 
 ## Setup
 
-1. Clona anche [galleria-alexa-echo-show](https://github.com/ivanx519/galleria-alexa-echo-show) e segui il suo README per avere un server funzionante
-2. In `app/src/main/java/.../data/network/BotApi.kt`, imposta `BOT_URL` (l'URL HTTPS del tuo server) e `BOT_TOKEN` (deve coincidere con `API_TOKEN` del server)
-3. Apri in Android Studio e builda (`./gradlew assembleDebug` per un APK di test rapido)
+1. Also clone [galleria-alexa-echo-show](https://github.com/ivanx519/galleria-alexa-echo-show) and follow its README to get a working server
+2. In `app/src/main/java/.../data/network/BotApi.kt`, set `BOT_URL` (your server's HTTPS URL) and `BOT_TOKEN` (must match the server's `API_TOKEN`)
+3. Open in Android Studio and build (`./gradlew assembleDebug` for a quick test APK)
 
-### Distribuzione (opzionale)
+### Distribution (optional)
 
-`.github/workflows/deploy.yml` builda un APK release firmato ad ogni push su
-`master` (richiede i Secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`,
-`KEY_ALIAS`, `KEY_PASSWORD` — genera un tuo keystore con `keytool` se non ne
-hai già uno) e lo carica come artifact GitHub. C'è anche uno step opzionale
-per mandarlo via bot Telegram invece di scaricarlo a mano dall'artifact —
-vedi i commenti nel workflow per come attivarlo con un bot tuo.
+`.github/workflows/deploy.yml` builds a signed release APK on every push to
+`master` (requires the Secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`,
+`KEY_ALIAS`, `KEY_PASSWORD` — generate your own keystore with `keytool` if
+you don't already have one) and uploads it as a GitHub artifact. There's
+also an optional step to send it via a Telegram bot instead of downloading
+it manually from the artifact — see the comments in the workflow for how to
+enable it with your own bot.
 
-Pensata per uso personale via sideload — non pubblicata su Play Store, ma
-niente vieta di farlo se preferisci quella strada.
+Meant for personal use via sideloading — not published on the Play Store,
+but nothing stops you from doing so if you prefer that route.
 
-## Licenza
+## License
 
-MIT — vedi [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
