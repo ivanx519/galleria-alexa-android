@@ -1,0 +1,75 @@
+name: Build & Deploy Galleria Alexa
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Decode Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > /tmp/galleriaalexa.jks
+
+      - name: Get version info
+        id: version
+        run: |
+          VERSION=$(grep 'versionName' app/build.gradle.kts | grep -oP '"[^"]+"' | tr -d '"')
+          CODE=$(grep 'versionCode' app/build.gradle.kts | grep -oP '\d+')
+          echo "name=$VERSION" >> $GITHUB_OUTPUT
+          echo "code=$CODE" >> $GITHUB_OUTPUT
+
+      - name: Build Release APK
+        run: |
+          ./gradlew assembleRelease \
+            -PKEYSTORE_PATH=/tmp/galleriaalexa.jks \
+            -PKEYSTORE_PASSWORD="${{ secrets.KEYSTORE_PASSWORD }}" \
+            -PKEY_ALIAS="${{ secrets.KEY_ALIAS }}" \
+            -PKEY_PASSWORD="${{ secrets.KEY_PASSWORD }}"
+
+      # Stesso principio già applicato su LulumoOps: l'APK vero arriva a Ivan via
+      # Telegram nello step sotto, questo artifact è solo un backup ridondante —
+      # retention bassa e "continue-on-error" per non far mai bloccare l'invio
+      # per un problema di quota storage degli artifact.
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: GalleriaAlexa-v${{ steps.version.outputs.name }}-release
+          path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 3
+
+      # Opzionale: manda l'APK su Telegram invece di scaricarlo a mano
+      # dall'artifact sopra. Serve un bot Telegram tuo (@BotFather) e il tuo
+      # chat ID — aggiungi TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID nei Secrets
+      # del repo (Settings -> Secrets and variables -> Actions), poi imposta
+      # la variabile ENABLE_TELEGRAM_DELIVERY=true (Settings -> Variables).
+      - name: Send APK via Telegram (optional)
+        if: ${{ vars.ENABLE_TELEGRAM_DELIVERY == 'true' }}
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          VERSION="${{ steps.version.outputs.name }}"
+          CODE="${{ steps.version.outputs.code }}"
+          COMMIT=$(printf '%s\n' "$COMMIT_MSG" | head -1)
+
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
+            -F chat_id="${CHAT_ID}" \
+            -F document=@"app/build/outputs/apk/release/app-release.apk" \
+            -F caption="✅ Galleria Alexa v${VERSION} (build ${CODE}) — ${COMMIT}"

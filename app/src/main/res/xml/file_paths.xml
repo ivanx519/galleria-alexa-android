@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Serve solo alla condivisione (idea 4, 24/08/2026): la foto/il video da
+     condividere viene scaricato in cache prima di passarlo al menu di
+     condivisione nativo Android (un content:// non può puntare a un URL
+     remoto, serve un file locale). -->
+<paths>
+    <cache-path name="condivisi" path="condivisi/" />
+</paths>
